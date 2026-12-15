@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Mein Journal | Lebe Liebe Lache Club</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -8 120 104'%3E%3Cpath d='M0 20 C0 -12 -56 -18 -56 22 C-56 54 -14 70 0 92 C14 70 56 54 56 22 C56 -18 0 -12 0 20 Z' fill='%23E8743B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root { --sonne:#E8743B; --morgen:#FBF6EF; --esp:#2A1A12; --pfi:#F8D9C2; --ter:#C4561F; --sand:#EDE3D6; --muted:#6A5242; --line:#D9C3AC; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--morgen); color: var(--esp); }
+  body { font-family: 'Inter', system-ui, sans-serif; font-size: 18px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+  button, input, textarea { font-family: inherit; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 36px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; }
+  .privacy { margin: 0; font-size: 15px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--sonne); flex: none; }
+  h1, h2, .prompt { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em; margin: 0; line-height: 1.15; }
+  h1 { font-size: 34px; font-weight: 700; }
+  h2 { font-size: 28px; font-weight: 700; }
+  .label { margin: 0; font-size: 17px; font-weight: 600; display: block; }
+  .muted { color: var(--muted); }
+  .card { background: #fff; border: 1px solid var(--sand); border-radius: 20px; padding: 20px; box-shadow: 0 1px 2px #2A1A120A; }
+  .promptCard { background: var(--pfi); border-color: var(--pfi); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .eyebrow { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A3D14; }
+  .prompt { font-size: 26px; font-weight: 600; line-height: 1.25; }
+  .block { display: flex; flex-direction: column; gap: 10px; }
+  .editor { display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 12px; }
+  .pill { align-self: flex-start; font-size: 15px; font-weight: 600; background: var(--sand); border-radius: 999px; padding: 6px 14px; margin: 0; }
+  .btn { border: 0; border-radius: 999px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; font-size: 17px; text-decoration: none; transition: background .15s; }
+  .btn:focus-visible, .chip:focus-visible, textarea:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .lg { min-height: 58px; padding: 0 28px; font-size: 19px; }
+  .primary { background: var(--sonne); color: var(--esp); } .primary:hover { background: #F08A55; }
+  .secondary { background: var(--esp); color: var(--morgen); } .secondary:hover { background: #4A3428; }
+  .ghost { background: transparent; color: var(--esp); border: 1.5px solid var(--line); } .ghost:hover { background: var(--sand); }
+  .danger { background: var(--ter); color: #fff; }
+  .moods { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { flex: 1 1 96px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 8px; border-radius: 16px; border: 1.5px solid var(--line); background: #fff; color: var(--esp); font-size: 14px; cursor: pointer; }
+  .chip:hover { border-color: var(--sonne); }
+  .chip[aria-pressed="true"] { background: var(--pfi); border-color: var(--sonne); font-weight: 600; }
+  textarea { width: 100%; min-height: 260px; padding: 18px; border-radius: 18px; border: 1.5px solid var(--line); background: #fff; font-size: 19px; line-height: 1.7; color: var(--esp); resize: vertical; }
+  textarea:focus { border-color: var(--sonne); outline: none; }
+  .saveRow { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; color: var(--muted); }
+  .status.err { color: #A94716; }
+  .list { display: flex; flex-direction: column; gap: 16px; padding-top: 32px; border-top: 1px solid var(--sand); }
+  .item { display: flex; flex-direction: column; gap: 10px; }
+  .item.active { border-color: var(--sonne); box-shadow: 0 0 0 2px #E8743B33; }
+  .itemHead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .itemDate { margin: 0; font-weight: 600; }
+  .itemMood { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: var(--muted); }
+  .itemMood svg { width: 22px; height: 22px; }
+  .itemPrompt { margin: 0; font-size: 16px; color: #8A3D14; font-weight: 500; }
+  .itemBody { margin: 0; font-size: 17px; color: #3E2C21; white-space: pre-wrap; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .confirm { display: flex; flex-direction: column; gap: 10px; background: var(--morgen); border-radius: 14px; padding: 14px; }
+  .confirm p { margin: 0; font-weight: 600; }
+  .foot { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 24px; border-top: 1px solid var(--sand); text-align: center; }
+  .center { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; max-width: 520px; }
+  .hidden { display: none !important; }
+  @media (max-width: 600px) { .wrap { padding: 24px 16px 48px; } body { font-size: 17px; } h1 { font-size: 28px; } .prompt { font-size: 22px; } .chip { flex: 1 1 30%; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <div class="top">
+    <div class="brand">
+      <svg width="28" height="25" viewBox="-60 -8 120 104" aria-hidden="true"><path d="M0 20 C0 -12 -56 -18 -56 22 C-56 54 -14 70 0 92 C14 70 56 54 56 22 C56 -18 0 -12 0 20 Z" fill="#E8743B"/></svg>
+      <span>Mein Journal</span>
+    </div>
+    <p class="privacy"><span class="dot"></span>Nur du kannst deine Einträge lesen.</p>
+  </div>
+
+  <section id="loading" class="center"><p class="muted">Dein Journal wird geöffnet ...</p></section>
+
+  <section id="noaccess" class="center hidden">
+    <h1>Dein Journal öffnest du über den Club</h1>
+    <p class="muted">Melde dich im Lebe Liebe Lache Club an und tippe dort auf „Mein Journal“. Dann öffnet sich dein persönliches Journal automatisch.</p>
+    <a class="btn primary lg" href="https://club.biyon.de" target="_top" rel="noopener">Zum Club</a>
+  </section>
+
+  <section id="journal" class="hidden" style="display:flex;flex-direction:column;gap:36px">
+    <div id="editor" class="editor">
+      <p id="pastNote" class="pill hidden">Du bearbeitest einen früheren Eintrag</p>
+      <h1 id="date"></h1>
+      <div id="promptCard" class="card promptCard">
+        <p class="eyebrow">Deine Frage für heute</p>
+        <p id="prompt" class="prompt"></p>
+        <button id="otherPrompt" class="btn ghost" type="button">Andere Frage</button>
+      </div>
+      <div class="block">
+        <p class="label" id="moodLabel">Wie geht es dir gerade?</p>
+        <div id="moods" class="moods" role="group" aria-labelledby="moodLabel"></div>
+      </div>
+      <div class="block">
+        <label class="label" for="body">Deine Gedanken</label>
+        <textarea id="body" rows="10" placeholder="Schreib einfach los. Es gibt kein Richtig und kein Falsch."></textarea>
+      </div>
+      <div class="saveRow">
+        <button id="save" class="btn primary lg" type="button">Speichern</button>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="row">
+        <button id="newEntry" class="btn secondary" type="button">Neuer Eintrag</button>
+        <a id="popout" class="btn ghost hidden" target="_blank" rel="noopener">Im großen Fenster öffnen</a>
+      </div>
+    </div>
+
+    <div class="list">
+      <h2>Deine bisherigen Einträge</h2>
+      <p id="empty" class="muted">Hier erscheinen deine Einträge, sobald du das erste Mal geschrieben hast.</p>
+      <div id="items" style="display:flex;flex-direction:column;gap:16px"></div>
+      <button id="more" class="btn ghost hidden" type="button">Weitere Einträge anzeigen</button>
+    </div>
+
+    <div class="foot">
+      <button id="export" class="btn ghost hidden" type="button">Alle Einträge herunterladen</button>
+      <p class="muted" style="margin:0;font-size:15px">Dein Journal gehört zum Lebe Liebe Lache Club von Dr. Biyon Kattilathu.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var API = 'https://miouxmjlqluflipuwxuc.supabase.co/functions/v1/journal-api';
+  var STORE = 'lll-journal-key';
+  var MOODS = ['Schwer', 'Eher schwer', 'Okay', 'Gut', 'Sehr gut'];
+  var PROMPTS = [
+    'Wofür bist du heute dankbar?', 'Was hat dich heute zum Lächeln gebracht?', 'Was möchtest du heute loslassen?',
+    'Welcher Mensch tut dir gerade gut, und warum?', 'Was würdest du deinem jüngeren Ich heute sagen?',
+    'Worauf freust du dich in den nächsten Tagen?', 'Was hast du heute für dich selbst getan?',
+    'Welcher Moment heute war ganz still und schön?', 'Was beschäftigt dich gerade am meisten?',
+    'Wofür darfst du dich heute einmal loben?', 'Was gibt dir in schweren Zeiten Halt?',
+    'Welche kleine Sache möchtest du morgen anders machen?', 'Wann hast du dich zuletzt so richtig lebendig gefühlt?',
+    'Was würdest du tun, wenn du keine Angst hättest?', 'Welche Erinnerung wärmt dir das Herz?',
+    'Was brauchst du gerade am meisten?', 'Welchem Menschen möchtest du heute Danke sagen?',
+    'Was hast du in letzter Zeit über dich gelernt?', 'Wo hast du heute Liebe gespürt?',
+    'Was darf heute einfach gut genug sein?', 'Welcher Gedanke hat dir heute Mut gemacht?'
+  ];
+  var PAGE = 10;
+
+  function $(id) { return document.getElementById(id); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function fmt(iso) { var p = iso.split('-').map(Number); return new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(p[0], p[1] - 1, p[2])); }
+  function doy() { var d = new Date(); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000); }
+  function promptFor(o) { return PROMPTS[(doy() + o) % PROMPTS.length]; }
+  function face(level) {
+    var c = (level - 3) * 4;
+    return '<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="11" cy="13" r="1.8" fill="currentColor"/><circle cx="21" cy="13" r="1.8" fill="currentColor"/><path d="M10 ' + (20 - c / 2) + ' Q16 ' + (20 + c) + ' 22 ' + (20 - c / 2) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // Key: from the link in the club (#k=...), else remembered on this device
+  var m = /[#&]k=([A-Za-z0-9_-]{32,128})/.exec(location.hash);
+  var key = m ? m[1] : store(STORE);
+  if (m) { store(STORE, key); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+
+  var entries = [], visible = PAGE, offset = 0, current = null, state = 'idle', timer = null, busy = false, again = false, confirmId = null;
+
+  function api(body) {
+    body.token = key;
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { if (r.status === 401) { var e = new Error('unauth'); e.unauth = true; throw e; } if (!r.ok) throw new Error('http'); return r.json(); });
+  }
+  function show(id) { ['loading', 'noaccess', 'journal'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); }
+  function noAccess() { store(STORE, null); show('noaccess'); }
+
+  function blank(o) { return { entry_date: today(), prompt: promptFor(o), mood: null, body: '' }; }
+  function setStatus(s) {
+    state = s;
+    var t = { saving: 'Wird gespeichert ...', saved: 'Gespeichert', dirty: 'Noch nicht gespeichert', error: 'Gerade konnte nicht gespeichert werden. Dein Text bleibt hier stehen, versuch es gleich noch einmal.' }[s] || '';
+    $('status').textContent = t;
+    $('status').classList.toggle('err', s === 'error');
+  }
+
+  function renderEditor() {
+    var e = current;
+    $('date').textContent = fmt(e.entry_date);
+    $('pastNote').classList.toggle('hidden', !(e.id && e.entry_date !== today()));
+    $('promptCard').classList.toggle('hidden', !e.prompt);
+    $('prompt').textContent = e.prompt || '';
+    $('otherPrompt').classList.toggle('hidden', !!e.id);
+    $('moods').innerHTML = MOODS.map(function (label, i) {
+      return '<button type="button" class="chip" data-mood="' + (i + 1) + '" aria-pressed="' + (e.mood === i + 1) + '">' + face(i + 1) + '<span>' + label + '</span></button>';
+    }).join('');
+    if ($('body').value !== e.body) $('body').value = e.body;
+  }
+
+  function renderList() {
+    $('empty').classList.toggle('hidden', entries.length > 0);
+    $('export').classList.toggle('hidden', entries.length === 0);
+    $('more').classList.toggle('hidden', entries.length <= visible);
+    $('items').innerHTML = entries.slice(0, visible).map(function (e) {
+      var body = e.body || '';
+      if (body.length > 180) body = body.slice(0, 180).replace(/\s+$/, '') + ' ...';
+      var mood = e.mood && MOODS[e.mood - 1] ? '<span class="itemMood">' + face(e.mood) + MOODS[e.mood - 1] + '</span>' : '';
+      var actions = confirmId === e.id
+        ? '<div class="confirm"><p>Diesen Eintrag wirklich löschen? Das kann nicht rückgängig gemacht werden.</p><div class="row"><button type="button" class="btn danger" data-del="' + e.id + '">Ja, löschen</button><button type="button" class="btn ghost" data-cancel="1">Abbrechen</button></div></div>'
+        : '<div class="row"><button type="button" class="btn ghost" data-open="' + e.id + '">Lesen und bearbeiten</button><button type="button" class="btn ghost" style="color:#A94716" data-ask="' + e.id + '">Löschen</button></div>';
+      return '<div class="card item' + (current && current.id === e.id ? ' active' : '') + '"><div class="itemHead"><p class="itemDate">' + esc(fmt(e.entry_date)) + '</p>' + mood + '</div>' +
+        (e.prompt ? '<p class="itemPrompt">' + esc(e.prompt) + '</p>' : '') + (body ? '<p class="itemBody">' + esc(body) + '</p>' : '') + actions + '</div>';
+    }).join('');
+  }
+
+  function sortEntries() {
+    entries.sort(function (a, b) { return a.entry_date < b.entry_date ? 1 : a.entry_date > b.entry_date ? -1 : (a.created_at < b.created_at ? 1 : -1); });
+  }
+
+  function persist() {
+    var e = current;
+    if (!e) return Promise.resolve();
+    if (busy) { again = true; return Promise.resolve(); }
+    if (!e.id && !e.body.trim() && e.mood == null) { setStatus('idle'); return Promise.resolve(); }
+    busy = true; setStatus('saving');
+    var sent = { body: e.body, mood: e.mood, prompt: e.prompt };
+    return api({ action: 'save', entry: { id: e.id, entry_date: e.entry_date, prompt: e.prompt, mood: e.mood, body: e.body } })
+      .then(function (res) {
+        busy = false;
+        var saved = res.entry;
+        if (current === e && !e.id) e.id = saved.id;
+        entries = entries.filter(function (x) { return x.id !== saved.id; }); entries.push(saved); sortEntries();
+        renderList(); renderEditor();
+        if (again || (current === e && (e.body !== sent.body || e.mood !== sent.mood || e.prompt !== sent.prompt))) { again = false; return persist(); }
+        setStatus('saved');
+      })
+      .catch(function (err) { busy = false; if (err.unauth) return noAccess(); setStatus('error'); });
+  }
+  function flush() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (state === 'dirty' || state === 'error') return persist();
+    return Promise.resolve();
+  }
+  function changed(patch) {
+    for (var k in patch) current[k] = patch[k];
+    setStatus('dirty');
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () { timer = null; persist(); }, 1500);
+  }
+
+  // Events
+  $('body').addEventListener('input', function () { changed({ body: this.value }); });
+  $('body').addEventListener('blur', function () { flush(); });
+  $('moods').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-mood]'); if (!b) return;
+    var v = Number(b.getAttribute('data-mood'));
+    changed({ mood: current.mood === v ? null : v }); renderEditor();
+  });
+  $('otherPrompt').addEventListener('click', function () { offset++; changed({ prompt: promptFor(offset) }); renderEditor(); });
+  $('save').addEventListener('click', function () { if (timer) { clearTimeout(timer); timer = null; } persist(); });
+  $('newEntry').addEventListener('click', function () {
+    flush().then(function () { offset++; current = blank(offset); setStatus('idle'); renderEditor(); renderList(); $('editor').scrollIntoView({ behavior: 'smooth' }); $('body').focus(); });
+  });
+  $('more').addEventListener('click', function () { visible += PAGE; renderList(); });
+  $('items').addEventListener('click', function (ev) {
+    var t = ev.target.closest('button'); if (!t) return;
+    if (t.dataset.open) {
+      flush().then(function () {
+        var e = entries.find(function (x) { return x.id === t.dataset.open; });
+        if (e) { current = { id: e.id, entry_date: e.entry_date, prompt: e.prompt, mood: e.mood, body: e.body || '' }; confirmId = null; setStatus('saved'); renderEditor(); renderList(); $('editor').scrollIntoView({ behavior: 'smooth' }); }
+      });
+    } else if (t.dataset.ask) { confirmId = t.dataset.ask; renderList(); }
+    else if (t.dataset.cancel) { confirmId = null; renderList(); }
+    else if (t.dataset.del) {
+      var id = t.dataset.del;
+      api({ action: 'delete', id: id }).then(function () {
+        entries = entries.filter(function (x) { return x.id !== id; }); confirmId = null;
+        if (current && current.id === id) { current = blank(offset); setStatus('idle'); renderEditor(); }
+        renderList();
+      }).catch(function (err) { if (err.unauth) noAccess(); });
+    }
+  });
+  $('export').addEventListener('click', function () {
+    var lines = ['Mein Journal aus dem Lebe Liebe Lache Club', ''];
+    entries.slice().reverse().forEach(function (e) {
+      lines.push(fmt(e.entry_date));
+      if (e.mood && MOODS[e.mood - 1]) lines.push('Stimmung: ' + MOODS[e.mood - 1]);
+      if (e.prompt) lines.push(e.prompt);
+      lines.push('', e.body || '', '', '------------------------------', '');
+    });
+    var url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }));
+    var a = document.createElement('a'); a.href = url; a.download = 'mein-journal-' + today() + '.txt';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  });
+  window.addEventListener('pagehide', function () {
+    if (current && (state === 'dirty') && key) {
+      try { navigator.sendBeacon && fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: key, action: 'save', entry: current }) }); } catch (e) {}
+    }
+  });
+
+  // Inside the club the journal is shown in a frame: offer a bigger window
+  if (window.self !== window.top && key) { $('popout').href = location.origin + location.pathname + '#k=' + key; $('popout').classList.remove('hidden'); }
+
+  // Start
+  if (!key) { show('noaccess'); return; }
+  api({ action: 'list' }).then(function (res) {
+    entries = res.entries || []; sortEntries();
+    var t = entries.find(function (e) { return e.entry_date === today(); });
+    current = t ? { id: t.id, entry_date: t.entry_date, prompt: t.prompt, mood: t.mood, body: t.body || '' } : blank(0);
+    if (t) setStatus('saved');
+    show('journal'); $('journal').style.display = 'flex';
+    renderEditor(); renderList();
+  }).catch(function (err) {
+    if (err.unauth) return noAccess();
+    show('noaccess');
+    $('noaccess').querySelector('h1').textContent = 'Das Journal ist gerade nicht erreichbar';
+    $('noaccess').querySelector('p').textContent = 'Bitte versuche es in ein paar Minuten noch einmal.';
+  });
+})();
+</script>
+</body>
+</html>
