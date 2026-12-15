@@ -12,17 +12,17 @@
 <style>
   :root { --sonne:#E8743B; --morgen:#FBF6EF; --esp:#2A1A12; --pfi:#F8D9C2; --ter:#C4561F; --sand:#EDE3D6; --muted:#6A5242; --line:#D9C3AC; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--morgen); color: var(--esp); }
+  html, body { margin: 0; overflow: hidden; background: var(--morgen); color: var(--esp); }
   body { font-family: 'Inter', system-ui, sans-serif; font-size: 17px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
   button, input, textarea { font-family: inherit; color: inherit; }
-  .app { height: 100%; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; padding: 14px 18px; gap: 12px; }
+  .app { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; padding: 14px 18px; gap: 12px; }
   .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none; }
   .brand { display: flex; align-items: center; gap: 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 19px; }
   .tabs { display: flex; gap: 4px; background: var(--sand); border-radius: 999px; padding: 4px; }
   .tab { border: 0; background: transparent; border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 36px; }
   .tab[aria-selected="true"] { background: #fff; box-shadow: 0 1px 2px #2A1A1214; }
-  .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  .step { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+  .stage { min-height: 400px; display: flex; flex-direction: column; }
+  .step { display: flex; flex-direction: column; gap: 12px; }
   h1, h2, .q { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.01em; margin: 0; line-height: 1.2; }
   h1 { font-size: 26px; font-weight: 700; }
   .q { font-size: 24px; font-weight: 600; }
@@ -37,7 +37,7 @@
   .chip { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; font-size: 15px; cursor: pointer; min-height: 38px; }
   .chip[aria-pressed="true"] { background: var(--esp); border-color: var(--esp); color: var(--morgen); }
   textarea, input[type=text] { width: 100%; border-radius: 16px; border: 1.5px solid var(--line); background: #fff; font-size: 18px; line-height: 1.6; padding: 12px 14px; }
-  textarea { flex: 1; min-height: 120px; resize: none; }
+  textarea { height: 240px; resize: none; }
   textarea:focus, input[type=text]:focus { border-color: var(--sonne); outline: none; }
   .goods { display: flex; flex-direction: column; gap: 10px; }
   .good { display: flex; align-items: center; gap: 10px; }
@@ -56,18 +56,18 @@
   .danger { background: var(--ter); color: #fff; }
   .card { background: #fff; border: 1px solid var(--sand); border-radius: 18px; padding: 16px; }
   .done { align-items: flex-start; justify-content: center; }
-  .rows { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; }
+  .rows { display: flex; flex-direction: column; gap: 8px; }
   .row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: #fff; border: 1px solid var(--sand); border-radius: 14px; padding: 10px 14px; cursor: pointer; font-size: 15px; }
   .row:hover { border-color: var(--sonne); }
   .row svg { flex: none; width: 28px; height: 28px; color: #8A3D14; }
   .rowText { min-width: 0; display: flex; flex-direction: column; }
   .rowDate { font-weight: 600; }
   .rowLine { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .detail { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+  .detail { max-height: 330px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
   .detail p { margin: 0; }
   .detail .txt { white-space: pre-wrap; }
   .tag { display: inline-block; background: var(--sand); border-radius: 999px; padding: 2px 10px; font-size: 14px; margin: 0 6px 6px 0; }
-  .center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; max-width: 520px; }
+  .center { min-height: 360px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; max-width: 520px; }
   .hidden { display: none !important; }
   @media (max-width: 520px) {
     .app { padding: 12px 14px; }
@@ -214,7 +214,7 @@
         '<div class="btns"><button type="button" class="btn ghost" id="editAgain">Bearbeiten</button><button type="button" class="btn primary" id="toList">Meine Einträge</button></div></div>';
     }
     $('stage').innerHTML = h;
-    $('bar').classList.remove('hidden');
+    $('bar').classList.toggle('hidden', step === STEPS);
     $('dots').innerHTML = step < STEPS ? [0, 1, 2, 3].map(function (i) { return '<span class="' + (i === step ? 'on' : '') + '"></span>'; }).join('') : '';
     $('back').classList.toggle('hidden', step === 0 || step === STEPS);
     $('next').classList.toggle('hidden', step === STEPS);
