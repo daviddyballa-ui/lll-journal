@@ -68,6 +68,9 @@
   .detail .txt { white-space: pre-wrap; }
   .tag { display: inline-block; background: var(--sand); border-radius: 999px; padding: 2px 10px; font-size: 14px; margin: 0 6px 6px 0; }
   .center { min-height: 360px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; max-width: 520px; }
+  .trend { background: #fff; border: 1px solid var(--sand); border-radius: 14px; padding: 10px 14px; }
+  .trend p { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
+  .trend svg { display: block; width: 100%; height: 64px; }
   .hidden { display: none !important; }
   @media (max-width: 520px) {
     .app { padding: 12px 14px; }
@@ -129,7 +132,7 @@
     'Was tut deinem Körper gerade gut?', 'Welche Grenze möchtest du liebevoll setzen?',
     'Wofür bist du stolz auf dich in diesem Jahr?'
   ];
-  var STEPS = 4, PAGE = 4;
+  var STEPS = 4, PAGE = 3;
 
   function $(id) { return document.getElementById(id); }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -221,6 +224,24 @@
     $('next').textContent = step === STEPS - 1 ? 'Fertig' : 'Weiter';
   }
 
+  // Mood of the last 30 days, oldest left, one dot per day with an entry
+  function trend() {
+    var since = new Date(); since.setDate(since.getDate() - 29);
+    var from = since.getFullYear() + '-' + String(since.getMonth() + 1).padStart(2, '0') + '-' + String(since.getDate()).padStart(2, '0');
+    var byDay = {};
+    entries.forEach(function (e) { if (e.mood && e.entry_date >= from && !byDay[e.entry_date]) byDay[e.entry_date] = e.mood; });
+    var days = Object.keys(byDay).sort();
+    if (days.length < 2) return '';
+    var W = 600, H = 64, pad = 8;
+    var t0 = new Date(from).getTime(), span = 29 * 86400000;
+    var pts = days.map(function (d) { var x = pad + (new Date(d).getTime() - t0) / span * (W - 2 * pad); var y = H - pad - (byDay[d] - 1) / 4 * (H - 2 * pad); return [x.toFixed(1), y.toFixed(1)]; });
+    var avg = days.reduce(function (a, d) { return a + byDay[d]; }, 0) / days.length;
+    return '<div class="trend"><p>Deine Stimmung in den letzten 30 Tagen: meistens ' + MOODS[Math.round(avg) - 1] + '</p><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<line x1="0" x2="' + W + '" y1="' + (H / 2) + '" y2="' + (H / 2) + '" stroke="#EDE3D6" stroke-dasharray="4 4"/>' +
+      '<polyline fill="none" stroke="#E8743B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '"/>' +
+      pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#E8743B"/>'; }).join('') + '</svg></div>';
+  }
+
   // List of earlier entries, a few per page, no scrolling
   function renderList() {
     $('bar').classList.add('hidden');
@@ -229,6 +250,7 @@
     var slice = entries.slice(page * PAGE, page * PAGE + PAGE);
     var h = '<div class="step"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>Meine Einträge</h1>' + (entries.length ? '<button type="button" class="btn ghost" id="export">Herunterladen</button>' : '') + '</div>';
     if (!entries.length) h += '<p class="hint">Hier erscheinen deine Einträge, sobald du das erste Mal geschrieben hast.</p>';
+    h += trend();
     h += '<div class="rows">' + slice.map(function (e) {
       var line = e.body || (e.good || []).join(', ') || e.intention || (e.feelings || []).join(', ') || 'Ohne Text';
       return '<button type="button" class="row" data-open="' + e.id + '">' + face(e.mood || 3) + '<span class="rowText"><span class="rowDate">' + esc(fmt(e.entry_date, true)) + '</span><span class="rowLine">' + esc(line.split('\n')[0]) + '</span></span></button>';
